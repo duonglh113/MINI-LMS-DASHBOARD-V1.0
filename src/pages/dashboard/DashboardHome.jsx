@@ -1,3 +1,4 @@
+import { useSelector } from 'react-redux'
 import './DashboardHome.css'
 
 const stats = [
@@ -15,10 +16,13 @@ const recentActivity = [
 ]
 
 export default function DashboardHome() {
+  const { user } = useSelector((state) => state.auth)
+  const displayName = user?.email?.split('@')[0] || 'there'
+
   return (
     <div className="dashboard-home">
       <div className="dashboard-home__greeting">
-        <h2>Welcome back, Alex! 👋</h2>
+        <h2>Welcome back, {displayName}! 👋</h2>
         <p>Continue your learning journey</p>
       </div>
 

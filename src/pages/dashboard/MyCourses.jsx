@@ -1,19 +1,10 @@
-import courses from '../../data/courses'
+import { useSelector } from 'react-redux'
+import { selectEnrolledCourses } from '../../store/coursesSlice'
 import CourseCard from '../../components/course/CourseCard'
 import './MyCourses.css'
 
-const enrolledCourses = [
-  { id: 1, progress: 75, nextLesson: 'Building REST APIs' },
-  { id: 5, progress: 20, nextLesson: 'Advanced Hooks Pattern' },
-  { id: 3, progress: 100, completed: true },
-  { id: 7, progress: 100, completed: true },
-]
-
 export default function MyCourses() {
-  const list = enrolledCourses.map((enrolled) => {
-    const course = courses.find((c) => c.id === enrolled.id)
-    return { ...course, ...enrolled }
-  })
+  const list = useSelector(selectEnrolledCourses)
 
   return (
     <div className="my-courses">

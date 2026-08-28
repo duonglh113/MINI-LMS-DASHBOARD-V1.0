@@ -1,9 +1,15 @@
 import { Link, NavLink } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useSelector, useDispatch } from 'react-redux'
+import { logout } from '../store/authSlice'
 import './Header.css'
 
 export default function Header() {
-  const { isLoggedIn, user, logout } = useAuth()
+  const { isLoggedIn, user } = useSelector((state) => state.auth)
+  const dispatch = useDispatch()
+
+  const handleLogout = () => {
+    dispatch(logout())
+  }
 
   return (
     <header className="header">
@@ -45,7 +51,7 @@ export default function Header() {
               <span className="header__user">{user?.email}</span>
               <button
                 className="header__link header__link--btn"
-                onClick={logout}
+                onClick={handleLogout}
               >
                 Logout
               </button>

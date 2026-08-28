@@ -1,5 +1,4 @@
 import { Routes, Route } from 'react-router-dom'
-import { AuthProvider } from './context/AuthContext'
 import MainLayout from './layouts/MainLayout'
 import DashboardLayout from './layouts/DashboardLayout'
 import HomePage from './pages/public/HomePage'
@@ -16,29 +15,27 @@ import './App.css'
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Routes>
-        {/* Public routes with MainLayout */}
-        <Route element={<MainLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="courses" element={<CoursesPage />} />
-          <Route path="courses/:id" element={<CourseDetail />} />
-          <Route path="login" element={<LoginPage />} />
-        </Route>
+    <Routes>
+      {/* Public routes with MainLayout */}
+      <Route element={<MainLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="courses" element={<CoursesPage />} />
+        <Route path="courses/:id" element={<CourseDetail />} />
+        <Route path="login" element={<LoginPage />} />
+      </Route>
 
-        {/* Dashboard routes — protected by PrivateRoute */}
-        <Route element={<PrivateRoute />}>
-          <Route path="dashboard" element={<DashboardLayout />}>
-            <Route index element={<DashboardHome />} />
-            <Route path="my-courses" element={<MyCourses />} />
-            <Route path="profile" element={<Profile />} />
-            <Route path="settings" element={<Settings />} />
-          </Route>
+      {/* Dashboard routes — protected by PrivateRoute */}
+      <Route element={<PrivateRoute />}>
+        <Route path="dashboard" element={<DashboardLayout />}>
+          <Route index element={<DashboardHome />} />
+          <Route path="my-courses" element={<MyCourses />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="settings" element={<Settings />} />
         </Route>
+      </Route>
 
-        {/* 404 */}
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </AuthProvider>
+      {/* 404 */}
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   )
 }

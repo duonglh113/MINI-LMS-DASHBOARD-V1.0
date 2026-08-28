@@ -1,11 +1,12 @@
 import { useParams, Link } from 'react-router-dom'
-import courses from '../../data/courses'
+import { useSelector } from 'react-redux'
+import { selectCourseById } from '../../store/coursesSlice'
 import CourseInfo from '../../components/course/CourseInfo'
 import './CourseDetail.css'
 
 export default function CourseDetail() {
   const { id } = useParams()
-  const course = courses.find((c) => c.id === Number(id))
+  const course = useSelector(selectCourseById(id))
 
   if (!course) {
     return (

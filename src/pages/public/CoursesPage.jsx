@@ -1,8 +1,11 @@
-import courses from '../../data/courses'
+import { useSelector } from 'react-redux'
+import { selectAllCourses } from '../../store/coursesSlice'
 import CourseCard from '../../components/course/CourseCard'
 import './CoursesPage.css'
 
 export default function CoursesPage() {
+  const courses = useSelector(selectAllCourses)
+
   return (
     <div className="courses">
       <section className="courses__header">

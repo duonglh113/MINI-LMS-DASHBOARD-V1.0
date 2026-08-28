@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
+import { useDispatch } from 'react-redux'
+import { login } from '../../store/authSlice'
 import './LoginPage.css'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const { login } = useAuth()
+  const dispatch = useDispatch()
   const navigate = useNavigate()
 
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!email.trim()) return
-    login(email.trim())
+    dispatch(login(email.trim()))
     navigate('/dashboard', { replace: true })
   }
 
