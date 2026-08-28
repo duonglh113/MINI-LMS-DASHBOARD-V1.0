@@ -24,6 +24,47 @@
   gap: 20px;
 }
 
+/* Loading / Error / Empty states */
+.courses__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.courses__state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.courses__state-text {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.courses__state--error .courses__state-text {
+  color: var(--red-400);
+}
+
+.courses__retry-btn {
+  padding: 10px 24px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.courses__retry-btn:hover {
+  background: var(--accent-hover);
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }

@@ -12,6 +12,32 @@
   margin-bottom: 24px;
 }
 
+/* Loading / Error state */
+.course-detail__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.course-detail__state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.course-detail__state-text {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.course-detail__state--error .course-detail__state-text {
+  color: var(--red-400);
+}
+
 .course-detail__back-link {
   display: inline-block;
   color: var(--indigo-400);

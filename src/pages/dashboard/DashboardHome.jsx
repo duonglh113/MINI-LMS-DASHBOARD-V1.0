@@ -1,11 +1,17 @@
-import { useSelector } from 'react-redux'
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import {
+  selectAllCourses,
+  selectCoursesLoading,
+  fetchCourses,
+} from '../../store/coursesSlice'
 import './DashboardHome.css'
 
-const stats = [
+const getStats = (courseCount) => [
   { label: 'Enrolled Courses', value: 6, icon: '📚' },
   { label: 'Completed', value: 3, icon: '✅' },
   { label: 'Certificates', value: 3, icon: '🎓' },
-  { label: 'Total Hours', value: '124h', icon: '⏱️' },
+  { label: 'Available Courses', value: courseCount, icon: '📖' },
 ]
 
 const recentActivity = [
@@ -16,8 +22,19 @@ const recentActivity = [
 ]
 
 export default function DashboardHome() {
+  const dispatch = useDispatch()
+  const courses = useSelector(selectAllCourses)
+  const loading = useSelector(selectCoursesLoading)
   const { user } = useSelector((state) => state.auth)
   const displayName = user?.email?.split('@')[0] || 'there'
+
+  useEffect(() => {
+    if (courses.length === 0 && !loading) {
+      dispatch(fetchCourses())
+    }
+  }, [dispatch, courses.length, loading])
+
+  const stats = getStats(courses.length)
 
   return (
     <div className="dashboard-home">
@@ -30,7 +47,9 @@ export default function DashboardHome() {
         {stats.map((stat) => (
           <div key={stat.label} className="stat-card">
             <span className="stat-card__icon">{stat.icon}</span>
-            <span className="stat-card__value">{stat.value}</span>
+            <span className="stat-card__value">
+              {loading && stat.label === 'Available Courses' ? '...' : stat.value}
+            </span>
             <span className="stat-card__label">{stat.label}</span>
           </div>
         ))}

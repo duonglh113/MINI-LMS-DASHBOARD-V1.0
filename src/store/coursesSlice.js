@@ -1,8 +1,20 @@
-import { createSlice } from '@reduxjs/toolkit'
-import coursesData from '../data/courses'
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
+import { fetchCourses as fetchCoursesApi } from '../services/courseService'
+
+export const fetchCourses = createAsyncThunk(
+  'courses/fetchCourses',
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await fetchCoursesApi()
+      return data
+    } catch (error) {
+      return rejectWithValue(error.message)
+    }
+  }
+)
 
 const initialState = {
-  items: coursesData,
+  items: [],
   enrolledIds: [1, 5, 3, 7],
   enrollment: {
     1: { progress: 75, nextLesson: 'Building REST APIs' },
@@ -10,15 +22,36 @@ const initialState = {
     3: { progress: 100, completed: true },
     7: { progress: 100, completed: true },
   },
+  loading: false,
+  error: null,
 }
 
 const coursesSlice = createSlice({
   name: 'courses',
   initialState,
   reducers: {
-    // Placeholder for future actions (enroll, update progress, etc.)
+    clearError(state) {
+      state.error = null
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchCourses.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
+      .addCase(fetchCourses.fulfilled, (state, action) => {
+        state.loading = false
+        state.items = action.payload
+      })
+      .addCase(fetchCourses.rejected, (state, action) => {
+        state.loading = false
+        state.error = action.payload
+      })
   },
 })
+
+export const { clearError } = coursesSlice.actions
 
 export const selectAllCourses = (state) => state.courses.items
 export const selectCourseById = (id) => (state) =>
@@ -30,5 +63,7 @@ export const selectEnrolledCourses = (state) => {
     return { ...course, ...enrollment }
   })
 }
+export const selectCoursesLoading = (state) => state.courses.loading
+export const selectCoursesError = (state) => state.courses.error
 
 export default coursesSlice.reducer
