@@ -5,6 +5,7 @@ import {
   selectCourseById,
   selectCoursesLoading,
   selectCoursesError,
+  selectAllCourses,
   fetchCourses,
   clearError,
 } from '../../store/coursesSlice'
@@ -15,14 +16,16 @@ export default function CourseDetail() {
   const { id } = useParams()
   const dispatch = useDispatch()
   const course = useSelector(selectCourseById(id))
+  const courses = useSelector(selectAllCourses)
   const loading = useSelector(selectCoursesLoading)
   const error = useSelector(selectCoursesError)
 
+  // Only fetch if courses array is empty (not data yet)
   useEffect(() => {
-    if (!course && !loading && !error) {
+    if (courses.length === 0 && !loading && !error) {
       dispatch(fetchCourses())
     }
-  }, [dispatch, course, loading, error])
+  }, [dispatch, courses.length, loading, error])
 
   // Loading state
   if (loading) {

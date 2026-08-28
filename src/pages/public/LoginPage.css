@@ -76,6 +76,12 @@
   padding: 12px;
 }
 
+.login__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .login__footer-text {
   text-align: center;
   margin-top: 24px;
@@ -86,4 +92,9 @@
 .login__footer-text a {
   color: var(--indigo-400);
   text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { login } from '../../store/authSlice'
 import './LoginPage.css'
 
@@ -9,6 +9,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const { isLoggedIn } = useSelector((state) => state.auth)
+
+  // If already logged in, redirect to dashboard
+  useEffect(() => {
+    if (isLoggedIn) {
+      navigate('/dashboard', { replace: true })
+    }
+  }, [isLoggedIn, navigate])
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -16,6 +24,8 @@ export default function LoginPage() {
     dispatch(login(email.trim()))
     navigate('/dashboard', { replace: true })
   }
+
+  const isDisabled = !email.trim()
 
   return (
     <div className="login">
@@ -47,7 +57,11 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          <button type="submit" className="btn btn--primary login__btn">
+          <button
+            type="submit"
+            className="btn btn--primary login__btn"
+            disabled={isDisabled}
+          >
             Sign In
           </button>
         </form>

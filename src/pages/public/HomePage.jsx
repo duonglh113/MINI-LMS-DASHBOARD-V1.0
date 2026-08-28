@@ -1,14 +1,29 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import {
+  selectAllCourses,
+  selectCoursesLoading,
+  fetchCourses,
+} from '../../store/coursesSlice'
+import CourseCard from '../../components/course/CourseCard'
 import './HomePage.css'
 
-const featuredCourses = [
-  { title: 'Full-Stack Web Development', category: 'Programming', students: 1240, rating: 4.8 },
-  { title: 'Cloud Architecture with AWS', category: 'Cloud', students: 890, rating: 4.7 },
-  { title: 'AI & Machine Learning Fundamentals', category: 'AI', students: 1560, rating: 4.9 },
-  { title: 'DevOps & CI/CD Pipeline Mastery', category: 'DevOps', students: 720, rating: 4.6 },
-]
+const featuredIndices = [0, 1, 2, 3] // first 4 courses
 
 export default function HomePage() {
+  const dispatch = useDispatch()
+  const courses = useSelector(selectAllCourses)
+  const loading = useSelector(selectCoursesLoading)
+
+  useEffect(() => {
+    if (courses.length === 0 && !loading) {
+      dispatch(fetchCourses())
+    }
+  }, [dispatch, courses.length, loading])
+
+  const featured = courses.filter((_, i) => featuredIndices.includes(i))
+
   return (
     <div className="home">
       {/* Hero */}
@@ -44,18 +59,17 @@ export default function HomePage() {
       {/* Featured Courses */}
       <section className="featured-section">
         <h2 className="featured-section__title">Popular Courses</h2>
-        <div className="course-grid">
-          {featuredCourses.map((course) => (
-            <div key={course.title} className="course-card">
-              <div className="course-card__badge">{course.category}</div>
-              <h3 className="course-card__title">{course.title}</h3>
-              <div className="course-card__meta">
-                <span>👥 {course.students.toLocaleString()}</span>
-                <span>⭐ {course.rating}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+        {loading ? (
+          <div className="featured-section__loading">
+            <div className="spinner" />
+          </div>
+        ) : (
+          <div className="home__grid">
+            {featured.map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   )
