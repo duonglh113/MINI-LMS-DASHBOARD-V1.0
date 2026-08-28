@@ -1,0 +1,80 @@
+.my-courses {
+  animation: fadeIn 0.4s ease;
+}
+
+.my-courses__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.my-courses__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.my-courses__card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 24px;
+  gap: 24px;
+  transition: border-color 0.2s;
+}
+.my-courses__card:hover {
+  border-color: var(--indigo-500);
+}
+
+.my-courses__card-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.my-courses__instructor,
+.my-courses__next {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.my-courses__status {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.my-courses__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--indigo-500);
+  transition: width 0.5s ease;
+}
+
+.progress-bar__fill--done {
+  background: var(--emerald-500);
+}
+
+.my-courses__percent {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 40px;
+  text-align: right;
+}
