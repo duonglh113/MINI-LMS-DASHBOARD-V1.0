@@ -1,14 +1,10 @@
 import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import './Header.css'
 
-const navItems = [
-  { to: '/', label: 'Home' },
-  { to: '/courses', label: 'Courses' },
-  { to: '/login', label: 'Login' },
-  { to: '/dashboard', label: 'Dashboard' },
-]
-
 export default function Header() {
+  const { isLoggedIn, user, logout } = useAuth()
+
   return (
     <header className="header">
       <div className="header__inner">
@@ -18,17 +14,62 @@ export default function Header() {
         </Link>
 
         <nav className="header__nav">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `header__link ${isActive ? 'header__link--active' : ''}`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `header__link ${isActive ? 'header__link--active' : ''}`
+            }
+          >
+            Home
+          </NavLink>
+          <NavLink
+            to="/courses"
+            className={({ isActive }) =>
+              `header__link ${isActive ? 'header__link--active' : ''}`
+            }
+          >
+            Courses
+          </NavLink>
+
+          {isLoggedIn ? (
+            <>
+              <NavLink
+                to="/dashboard"
+                className={({ isActive }) =>
+                  `header__link ${isActive ? 'header__link--active' : ''}`
+                }
+              >
+                Dashboard
+              </NavLink>
+              <span className="header__user">{user?.email}</span>
+              <button
+                className="header__link header__link--btn"
+                onClick={logout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink
+                to="/login"
+                className={({ isActive }) =>
+                  `header__link ${isActive ? 'header__link--active' : ''}`
+                }
+              >
+                Login
+              </NavLink>
+              <NavLink
+                to="/dashboard"
+                className={({ isActive }) =>
+                  `header__link ${isActive ? 'header__link--active' : ''}`
+                }
+              >
+                Dashboard
+              </NavLink>
+            </>
+          )}
         </nav>
       </div>
     </header>

@@ -68,3 +68,29 @@
 .header__link--active:hover {
   background: var(--indigo-500);
 }
+
+.header__user {
+  padding: 0 10px;
+  font-size: 0.85rem;
+  color: var(--indigo-300);
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.header__link--btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.header__link--btn:hover {
+  color: var(--red-400);
+  border-color: var(--red-400);
+  background: rgba(239, 68, 68, 0.1);
+}
