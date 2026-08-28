@@ -32,7 +32,13 @@
 .my-courses__card-info h3 {
   font-size: 1rem;
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
+}
+
+.my-courses__card-thumb {
+  font-size: 2rem;
+  min-width: 44px;
+  text-align: center;
 }
 
 .my-courses__instructor,

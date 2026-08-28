@@ -3,6 +3,7 @@ import MainLayout from './layouts/MainLayout'
 import DashboardLayout from './layouts/DashboardLayout'
 import HomePage from './pages/public/HomePage'
 import CoursesPage from './pages/public/CoursesPage'
+import CourseDetail from './pages/public/CourseDetail'
 import LoginPage from './pages/public/LoginPage'
 import DashboardHome from './pages/dashboard/DashboardHome'
 import MyCourses from './pages/dashboard/MyCourses'
@@ -18,6 +19,7 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="courses" element={<CoursesPage />} />
+        <Route path="courses/:id" element={<CourseDetail />} />
         <Route path="login" element={<LoginPage />} />
       </Route>
 
