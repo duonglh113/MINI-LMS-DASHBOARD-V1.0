@@ -80,3 +80,78 @@
   padding-top: 12px;
   border-top: 1px solid var(--border-color);
 }
+
+/* ── Dashboard variant ── */
+.course-card--dashboard {
+  flex-direction: row;
+  align-items: center;
+}
+.course-card--dashboard .course-card__thumb {
+  font-size: 2rem;
+  padding: 20px 24px;
+  min-width: 80px;
+  border-bottom: none;
+  border-right: 1px solid var(--border-color);
+}
+.course-card--dashboard .course-card__body {
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.course-card--dashboard .course-card__title {
+  font-size: 1rem;
+  margin-bottom: 0;
+  min-width: 180px;
+}
+.course-card--dashboard .course-card__instructor {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
+.course-card--dashboard .course-card__meta {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.course-card__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+}
+.course-card__progress-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  overflow: hidden;
+}
+.course-card__progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--indigo-500);
+  transition: width 0.5s ease;
+}
+.course-card__progress-fill--done {
+  background: var(--emerald-500);
+}
+.course-card__percent {
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 36px;
+  text-align: right;
+}
+.course-card__status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.course-card__status--done {
+  color: var(--emerald-400);
+}

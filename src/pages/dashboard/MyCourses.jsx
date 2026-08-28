@@ -1,5 +1,5 @@
 import courses from '../../data/courses'
-import { Link } from 'react-router-dom'
+import CourseCard from '../../components/course/CourseCard'
 import './MyCourses.css'
 
 const enrolledCourses = [
@@ -21,35 +21,18 @@ export default function MyCourses() {
 
       <div className="my-courses__list">
         {list.map((course) => (
-          <Link
-            to={`/courses/${course.id}`}
+          <CourseCard
             key={course.id}
-            className="my-courses__card"
-          >
-            <div className="my-courses__card-info">
-              <span className="my-courses__card-thumb">{course.thumbnail}</span>
-              <div>
-                <h3>{course.title}</h3>
-                <p className="my-courses__instructor">👨‍🏫 {course.instructor}</p>
-                {course.completed ? (
-                  <span className="my-courses__status my-courses__status--done">
-                    ✅ Completed
-                  </span>
-                ) : (
-                  <p className="my-courses__next">Next: {course.nextLesson}</p>
-                )}
-              </div>
-            </div>
-            <div className="my-courses__progress">
-              <div className="progress-bar">
-                <div
-                  className={`progress-bar__fill ${course.completed ? 'progress-bar__fill--done' : ''}`}
-                  style={{ width: `${course.progress}%` }}
-                />
-              </div>
-              <span className="my-courses__percent">{course.progress}%</span>
-            </div>
-          </Link>
+            course={course}
+            variant="dashboard"
+            progress={course.progress}
+            completed={course.completed}
+            status={
+              course.completed
+                ? '✅ Completed'
+                : `Next: ${course.nextLesson}`
+            }
+          />
         ))}
       </div>
     </div>
