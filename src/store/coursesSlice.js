@@ -22,6 +22,7 @@ const initialState = {
     3: { progress: 100, completed: true },
     7: { progress: 100, completed: true },
   },
+  favoriteIds: [],
   loading: false,
   error: null,
 }
@@ -32,6 +33,15 @@ const coursesSlice = createSlice({
   reducers: {
     clearError(state) {
       state.error = null
+    },
+    toggleFavorite(state, action) {
+      const courseId = action.payload
+      const index = state.favoriteIds.indexOf(courseId)
+      if (index === -1) {
+        state.favoriteIds.push(courseId)
+      } else {
+        state.favoriteIds.splice(index, 1)
+      }
     },
   },
   extraReducers: (builder) => {
@@ -51,7 +61,7 @@ const coursesSlice = createSlice({
   },
 })
 
-export const { clearError } = coursesSlice.actions
+export const { clearError, toggleFavorite } = coursesSlice.actions
 
 export const selectAllCourses = (state) => state.courses.items
 export const selectCourseById = (id) => (state) =>
@@ -63,6 +73,13 @@ export const selectEnrolledCourses = (state) => {
     return { ...course, ...enrollment }
   })
 }
+export const selectFavoriteIds = (state) => state.courses.favoriteIds
+export const selectFavoriteCourses = (state) =>
+  state.courses.favoriteIds
+    .map((id) => state.courses.items.find((c) => c.id === id))
+    .filter(Boolean)
+export const selectIsFavorite = (courseId) => (state) =>
+  state.courses.favoriteIds.includes(courseId)
 export const selectCoursesLoading = (state) => state.courses.loading
 export const selectCoursesError = (state) => state.courses.error
 

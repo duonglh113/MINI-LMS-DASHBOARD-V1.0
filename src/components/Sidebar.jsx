@@ -4,6 +4,7 @@ import './Sidebar.css'
 const sidebarLinks = [
   { to: '/dashboard', label: 'Overview', icon: '📊' },
   { to: '/dashboard/my-courses', label: 'My Courses', icon: '📚' },
+  { to: '/dashboard/favorites', label: 'Favorites', icon: '💜' },
   { to: '/dashboard/profile', label: 'Profile', icon: '👤' },
   { to: '/dashboard/settings', label: 'Settings', icon: '⚙️' },
 ]

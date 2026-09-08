@@ -7,16 +7,36 @@ export default function CourseCard({
   progress,
   completed,
   status,
+  isFavorite = false,
+  onToggleFavorite,
 }) {
   const { id, title, category, instructor, students, rating, level, duration, thumbnail } = course
   const isDashboard = variant === 'dashboard'
+
+  const handleFavoriteClick = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    onToggleFavorite?.(id)
+  }
 
   return (
     <Link
       to={`/courses/${id}`}
       className={`course-card ${isDashboard ? 'course-card--dashboard' : ''}`}
     >
-      <div className="course-card__thumb">{thumbnail}</div>
+      <div className="course-card__thumb">
+        {thumbnail}
+        {!isDashboard && onToggleFavorite && (
+          <button
+            type="button"
+            className={`course-card__favorite ${isFavorite ? 'course-card__favorite--active' : ''}`}
+            onClick={handleFavoriteClick}
+            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          >
+            {isFavorite ? '❤️' : '🤍'}
+          </button>
+        )}
+      </div>
       <div className="course-card__body">
         {!isDashboard && (
           <div className="course-card__top">

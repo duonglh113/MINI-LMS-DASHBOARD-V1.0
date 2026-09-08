@@ -4,8 +4,10 @@ import {
   selectAllCourses,
   selectCoursesLoading,
   selectCoursesError,
+  selectIsFavorite,
   fetchCourses,
   clearError,
+  toggleFavorite,
 } from '../../store/coursesSlice'
 import CourseCard from '../../components/course/CourseCard'
 import './CoursesPage.css'
@@ -25,6 +27,17 @@ export default function CoursesPage() {
   const handleRetry = () => {
     dispatch(clearError())
     dispatch(fetchCourses())
+  }
+
+  const FavoriteCourseCard = ({ course }) => {
+    const isFavorite = useSelector(selectIsFavorite(course.id))
+    return (
+      <CourseCard
+        course={course}
+        isFavorite={isFavorite}
+        onToggleFavorite={(id) => dispatch(toggleFavorite(id))}
+      />
+    )
   }
 
   return (
@@ -65,7 +78,7 @@ export default function CoursesPage() {
       {!loading && !error && courses.length > 0 && (
         <div className="courses__grid">
           {courses.map((course) => (
-            <CourseCard key={course.id} course={course} />
+            <FavoriteCourseCard key={course.id} course={course} />
           ))}
         </div>
       )}

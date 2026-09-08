@@ -7,6 +7,7 @@ import CourseDetail from './pages/public/CourseDetail'
 import LoginPage from './pages/public/LoginPage'
 import DashboardHome from './pages/dashboard/DashboardHome'
 import MyCourses from './pages/dashboard/MyCourses'
+import FavoritesPage from './pages/dashboard/FavoritesPage'
 import Profile from './pages/dashboard/Profile'
 import Settings from './pages/dashboard/Settings'
 import NotFoundPage from './pages/NotFoundPage'
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="dashboard" element={<DashboardLayout />}>
           <Route index element={<DashboardHome />} />
           <Route path="my-courses" element={<MyCourses />} />
+          <Route path="favorites" element={<FavoritesPage />} />
           <Route path="profile" element={<Profile />} />
           <Route path="settings" element={<Settings />} />
         </Route>
